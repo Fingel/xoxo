@@ -1,5 +1,9 @@
 use deku::{DekuRead, DekuWrite};
 
+use crate::tcp::start_server;
+
+pub mod tcp;
+
 // Board layout in 9 bits
 //
 //   0 | 1 | 2
@@ -21,7 +25,7 @@ const WIN_PATTERNS: [u16; 8] = [
 
 /// A single move encoded in 4 bits (positions 0–8).
 #[derive(Debug, Clone, Copy, PartialEq, DekuRead, DekuWrite)]
-struct Move {
+pub struct Move {
     #[deku(bits = 4)]
     pub position: u8,
 }
@@ -181,6 +185,10 @@ impl Default for Game {
 }
 
 fn main() {
+    start_server();
+}
+
+fn test_game() {
     let mut game = Game::new();
 
     let moves = [
